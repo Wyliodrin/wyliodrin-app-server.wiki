@@ -1,4 +1,3 @@
-```
 #!/bin/bash
 
 ###################################################################################################
@@ -17,7 +16,7 @@
 # Add "dtparam=i2c_arm=on" and "dtparam=spi=on" in /boot/config.txt (already added).
 # Add "i2c-dev" (already added) and "spi-dev" in /etc/modules.
 #
-# Tested on 2017-07-04-raspbian-jessie-lite.
+# Tested on 2017-04-10-raspbian-jessie-lite.
 #
 # Author: Razvan SERBAN (original script made by Razvan Madalin MATEI <matei.rm94@gmail.com>)
 # Date last modified: July 2017
@@ -58,9 +57,9 @@ fi
 
 SANDBOX_PATH=/sandbox
 WVERSION=v3.9
-LWVERSION=v3
-WAPPSERVERVERSION=browser
-## LWVERSION v2.3 doesn't work with current nodejs
+#LWVERSION is version 3
+LWVERSION=master
+WAPPSERVERVERSION=master
 
 
 
@@ -162,7 +161,7 @@ rm -rf swig-3.0.12
 apt-get install -y node-gyp
 apt-get install -y libuv0.10-dev
 
- Install libwyliodrin
+# Install libwyliodrin
 cd $SANDBOX_PATH
 git clone https://github.com/Wyliodrin/libwyliodrin.git
 cd libwyliodrin
@@ -172,10 +171,6 @@ cd build
 cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -DRASPBERRYPI=ON ..
 make
 make install
-#cd $SANDBOX_PATH
-#cd libwyliodrin/wylio
-#make
-#make install
 cd $SANDBOX_PATH
 rm -rf libwyliodrin
 
@@ -237,7 +232,7 @@ exitcodes=255
 autorestart=unexpected
 environment=HOME="/wyliodrin"
 priority=40
-' >> /etc/supervisor/conf.d/wyliodrin-app-server.conf
+' > /etc/supervisor/conf.d/wyliodrin-app-server.conf
 
 # Wifi
 cp /etc/network/interfaces /etc/network/interfaces.orig
@@ -271,4 +266,3 @@ rm -rf $SANDBOX_PATH
 
 # Reboot
 reboot
-```
